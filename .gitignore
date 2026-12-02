@@ -33,3 +33,11 @@ coverage/
 
 # e-mails salvos em desenvolvimento (sem SMTP)
 .emails-enviados/
+
+# mensagens de WhatsApp salvas em desenvolvimento e log do serviço
+.whatsapp-enviados/
+.whatsapp.log
+
+# cache e sessão do WhatsApp Web (criados ao rodar o serviço)
+.wwebjs_cache/
+.wwebjs_auth/
