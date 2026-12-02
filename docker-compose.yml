@@ -20,6 +20,18 @@ services:
       timeout: 3s
       retries: 10
 
+  whatsapp:
+    build: ./servico-whatsapp
+    profiles: ["whatsapp"]
+    restart: unless-stopped
+    environment:
+      WHATSAPP_TOKEN: ${WHATSAPP_TOKEN:-}
+      WHATSAPP_HOST: 0.0.0.0
+      WHATSAPP_PORTA: "3200"
+      WHATSAPP_SESSAO_DIR: /app/.sessao
+    volumes:
+      - whatsapp_sessao:/app/.sessao
+
   app:
     build: .
     restart: unless-stopped
@@ -40,3 +52,4 @@ services:
 
 volumes:
   reservas_dados:
+  whatsapp_sessao:
